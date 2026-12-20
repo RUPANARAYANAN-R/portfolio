@@ -1,69 +1,94 @@
-import Image from "next/image";
+const projects = [
+  {
+    name: "Heart Guard AI",
+    summary: "Machine learning web app for heart health risk prediction built with Python, scikit-learn, and Streamlit.",
+    stack: "Python · scikit-learn · Streamlit",
+  },
+  {
+    name: "EcoSentinel",
+    summary: "AI real-time edge wildlife detection and conflict prevention system powered by computer vision.",
+    stack: "Python · OpenCV · PyTorch",
+  },
+  {
+    name: "Civic Petition OCR Platform",
+    summary: "Document extraction and petition workflow web app for the Erode District Collectorate Office with Tamil and English OCR.",
+    stack: "OCR · Full-Stack · WCAG UI",
+  },
+  {
+    name: "My Inventory",
+    summary: "Personal product inventory and universal wishlist Android app with offline storage and Gemini AI.",
+    stack: "Kotlin · Jetpack Compose · Room · Firebase",
+  },
+];
+
+const skills = [
+  "Python", "Java", "TypeScript", "JavaScript", "C", "Kotlin",
+  "Next.js", "React", "FastAPI", "Node.js", "Flutter", "Streamlit",
+  "PyTorch", "TensorFlow", "OpenCV", "PostgreSQL", "MongoDB", "AWS", "Docker", "Linux",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="mx-auto max-w-4xl space-y-12 px-6 py-16">
+        <header className="space-y-4">
+          <p className="text-sm font-medium uppercase tracking-widest text-emerald-400">
+            AI Enthusiast | Aspiring Data Engineer
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Rupanarayanan R
+          </h1>
+          <p className="max-w-2xl text-zinc-300">
+            B.E. Computer Science and Engineering student at Nandha Engineering College, Erode. Building machine learning systems, cloud infrastructure, backend APIs, and full-stack software.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a href="https://github.com/RUPANARAYANAN-R" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950">
+              GitHub
+            </a>
+            <a href="mailto:rupanarayanan333@gmail.com" className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-100">
+              Email
+            </a>
+          </div>
+        </header>
+
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold">Featured Projects</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {projects.map((p) => (
+              <article key={p.name} className="space-y-2 rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+                <h3 className="text-lg font-semibold text-white">{p.name}</h3>
+                <p className="text-sm text-zinc-300">{p.summary}</p>
+                <p className="text-xs font-medium text-emerald-400">{p.stack}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold">Technical Skills</h2>
+          <div className="flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <span key={skill} className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs text-zinc-200">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold">Certifications and Leadership</h2>
+          <ul className="space-y-2 rounded-xl border border-zinc-800 bg-zinc-900 p-5 text-sm text-zinc-300">
+            <li>AWS Certified Cloud Practitioner (CLF-C02) and Linux Essentials</li>
+            <li>MongoDB Basics for Students and Power BI</li>
+            <li>Joint Secretary, CSE Association at Nandha Engineering College</li>
+            <li>Student Member, IEEE RAS and IEEE CIS</li>
+          </ul>
+        </section>
+
+        <footer className="border-t border-zinc-800 pt-6 text-sm text-zinc-400">
+          Rupanarayanan R · rupanarayanan.is-a.dev
+        </footer>
+      </div>
+    </main>
   );
 }
