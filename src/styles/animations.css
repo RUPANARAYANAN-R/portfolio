@@ -1,0 +1,83 @@
+@keyframes chrome-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes scroll-line-pulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.03) rotate(1.5deg);
+  }
+}
+
+.chrome-text-gradient {
+  background: linear-gradient(
+    120deg,
+    #f2f3f4 0%,
+    #c8cdd1 32%,
+    #92999f 55%,
+    #f2f3f4 80%,
+    #c8cdd1 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chrome-scroll-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.chrome-scroll-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--chromium-platinum),
+    transparent
+  );
+  animation: scroll-line-pulse 2.2s var(--ease-cinematic) infinite;
+}
+
+.chrome-fallback-orb {
+  animation: orb-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-scroll-track::after,
+  .chrome-fallback-orb {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}

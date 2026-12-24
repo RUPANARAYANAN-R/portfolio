@@ -1,0 +1,52 @@
+:root {
+  /* Strict CHROMIUM Silver & Black Palette */
+  --chromium-obsidian: #050607;
+  --chromium-black-glass: #0c0e10;
+  --chromium-graphite: #171a1d;
+  --chromium-gunmetal: #343a40;
+  --chromium-titanium: #92999f;
+  --chromium-silver: #c8cdd1;
+  --chromium-platinum: #f2f3f4;
+
+  /* Semantic Surface & Ink */
+  --surface-primary: var(--chromium-obsidian);
+  --surface-elevated: var(--chromium-black-glass);
+  --surface-panel: var(--chromium-graphite);
+  --border-subtle: rgba(52, 58, 64, 0.72);
+  --border-metallic: rgba(200, 205, 209, 0.22);
+  --border-highlight: rgba(242, 243, 244, 0.45);
+
+  --ink-primary: var(--chromium-platinum);
+  --ink-secondary: var(--chromium-silver);
+  --ink-muted: var(--chromium-titanium);
+
+  /* Metallic Chrome Gradients */
+  --chrome-gradient-linear: linear-gradient(
+    135deg,
+    #f2f3f4 0%,
+    #c8cdd1 28%,
+    #92999f 52%,
+    #343a40 78%,
+    #c8cdd1 100%
+  );
+  --chrome-surface-sheen: linear-gradient(
+    180deg,
+    rgba(242, 243, 244, 0.08) 0%,
+    rgba(200, 205, 209, 0.02) 48%,
+    rgba(5, 6, 7, 0.45) 100%
+  );
+  --chrome-hairline: linear-gradient(
+    90deg,
+    rgba(52, 58, 64, 0) 0%,
+    rgba(200, 205, 209, 0.32) 50%,
+    rgba(52, 58, 64, 0) 100%
+  );
+
+  /* Layout Metrics */
+  --container-max: 1440px;
+  --content-max: 1240px;
+
+  /* Motion Timing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-industrial: cubic-bezier(0.22, 1, 0.36, 1);
+}

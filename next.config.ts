@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  allowedDevOrigins: [
+    "127.0.0.1",
+    "192.168.137.176",
+    "10.216.83.56",
+    "*.*.*.*",
+  ],
   turbopack: {
     rules: {
       "*.css": {
