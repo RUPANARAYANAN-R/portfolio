@@ -26,26 +26,26 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Edge-adaptable runtime path for resource-constrained deployment.",
     ],
     solution:
-      "Normalized 5 datasets totaling 3,983 training images across 4 classes and trained a custom YOLOv8 + PyTorch detection model paired with OpenCV stream ingestion and a real-time alert pipeline.",
+      "Normalized 5 datasets totaling 3,983 training images across 4 classes, fine-tuned a YOLOv8 + PyTorch detector via transfer learning, exported to ONNX/OpenVINO for Raspberry Pi 4 edge inference, and wired a FastAPI MJPEG live-stream service with GPIO buzzer alerts.",
     architecture: [
       {
         layer: "Dataset Normalization",
         detail: "Merged and normalized 5 datasets (3,983 training images across 4 classes).",
       },
       {
-        layer: "Detection & Inference",
-        detail: "PyTorch + YOLOv8 object detector reaching 92.33% mAP@50 at ~20 FPS.",
+        layer: "Detection & Edge Inference",
+        detail: "PyTorch + YOLOv8 (92.33% mAP@50 at ~20 FPS) exported to ONNX/OpenVINO for Raspberry Pi 4.",
       },
       {
         layer: "Stream & Alert Pipeline",
-        detail: "OpenCV frame ingestion triggering real-time intrusion notifications.",
+        detail: "FastAPI MJPEG live-stream service with real-time GPIO buzzer triggers on intrusion.",
       },
     ],
-    techStack: ["YOLOv8", "PyTorch", "OpenCV", "Python", "OpenVINO", "Edge Deployment"],
+    techStack: ["YOLOv8", "PyTorch", "OpenCV", "ONNX", "FastAPI", "Raspberry Pi 4", "OpenVINO"],
     implementation: [
-      "Curated and normalized 5 separate datasets into 3,983 labeled training images covering 4 classes.",
-      "Trained and validated YOLOv8 models in PyTorch, tuning confidence and NMS thresholds for ~20 FPS real-time processing.",
-      "Engineered the OpenCV video ingestion and real-time alert pipeline; recognized as Top Finalist at Nandha Innovation Day '26, Edition 15.",
+      "Curated and normalized 5 separate datasets into 3,983 labeled training images covering 4 classes and fine-tuned YOLOv8 with transfer learning.",
+      "Optimized inference for low-power Raspberry Pi 4 hardware via ONNX/OpenVINO export, tuning resolution, confidence, and NMS thresholds to limit false alerts.",
+      "Built the FastAPI MJPEG live-stream service with GPIO buzzer triggers; recognized as Top Finalist at Nandha Innovation Day '26, Edition 15.",
     ],
     results: [
       "Achieved 92.33% mAP@50 across 4 wildlife detection classes.",
@@ -76,35 +76,35 @@ export const PROJECTS: ProjectCaseStudy[] = [
     classification: "Government / Institutional AI",
     featured: true,
     maturity: "detailed",
-    timeframe: "Institutional AI Architecture (v2.0)",
+    timeframe: "2026 — Present",
     role: "AI & Backend Systems Architect",
     coverImage: "/images/projects/rr-proceedings-assistant-color.jpg",
     coverAlt: "Institutional administrative archive desk with bound proceedings and document scanner workstation",
-    metrics: ["Air-Gapped OCR + LLM", "Target: 100 Users", "200–300 Proceedings/Day"],
+    metrics: ["Air-Gapped · Zero Cloud", "100 Users / 25 Depts", "200–300 Proceedings/Day"],
     summary:
-      "Architected an air-gapped OCR and local-LLM proceedings management solution for district administrative workflows at the Erode District Collectorate, designed for 100 users and 200–300 proceedings/day.",
+      "Architected an air-gapped, on-prem OCR and local-LLM system for Tamil Nadu District Collectorates, targeting 100 users, 25 departments, and 200–300 proceedings/day with zero cloud dependency.",
     problemStatement:
       "District administrative workflows process high volumes of scanned and structured proceedings daily under strict data-privacy requirements where external cloud LLM APIs cannot receive sensitive government records.",
     requirements: [
-      "100% air-gapped OCR and local LLM inference with zero external data egress.",
-      "Accurate extraction from scanned official records paired with structured drafting.",
-      "Throughput headroom engineered for ~100 concurrent users and 200–300 proceedings/day.",
-      "Transactional persistence and background job queuing for document processing.",
+      "100% air-gapped OCR and local LLM inference on dedicated GPUs with zero external data egress.",
+      "VRAM and latency budgeting so Qwen 2.5 7B (4-bit quantized) fits a single 16 GB GPU while OCR runs on a second.",
+      "Handles 10 concurrent generation bursts across ~100 users, 25 departments, and 200–300 proceedings/day.",
+      "Tamper-evident, auditable output persisting normalized records in PostgreSQL with HMAC-signed PDF/DOCX exports.",
     ],
     solution:
-      "Architected an air-gapped pipeline combining Chandra OCR v2 and local Qwen 2.5 7B inference behind a FastAPI service layer backed by PostgreSQL persistence and Redis task queuing.",
+      "Architected an air-gapped pipeline isolating Chandra OCR v2 and 4-bit quantized Qwen 2.5 7B on dedicated GPUs behind FastAPI, backed by Redis job queues, async Dockerized workers, PostgreSQL persistence, and HMAC-signed PDF/DOCX generation.",
     architecture: [
       {
         layer: "OCR & Local LLM Core",
-        detail: "Chandra OCR v2 document extraction paired with air-gapped Qwen 2.5 7B.",
+        detail: "Dedicated-GPU Chandra OCR v2 paired with 4-bit quantized Qwen 2.5 7B sized for a 16 GB GPU.",
       },
       {
         layer: "API & Queue Orchestration",
-        detail: "FastAPI endpoints with Redis queuing built for 200–300 proceedings/day throughput.",
+        detail: "FastAPI REST layer with Redis job queues and async Dockerized workers for 10 concurrent bursts.",
       },
       {
-        layer: "Structured Persistence",
-        detail: "PostgreSQL schema tracking proceedings records, metadata, and review state.",
+        layer: "Persistence & Integrity",
+        detail: "PostgreSQL normalized records with HMAC-signed, tamper-evident PDF/DOCX exports.",
       },
     ],
     techStack: [
@@ -117,13 +117,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Docker",
     ],
     implementation: [
-      "Integrated Chandra OCR v2 to digitize scanned administrative documents inside an air-gapped boundary.",
-      "Configured local Qwen 2.5 7B workflows via FastAPI with Redis-backed queuing and PostgreSQL state storage.",
-      "Sized architecture for district-level concurrency (target scale: 100 users, 200–300 proceedings/day).",
+      "Isolated OCR and LLM inference onto dedicated GPUs behind a FastAPI REST service for zero cloud dependency.",
+      "Introduced Redis job queues, async workers, and Dockerized services to absorb 10 concurrent generation bursts without GPU contention.",
+      "Sized VRAM and latency budgets across each stage so 4-bit quantized Qwen 2.5 7B fits on a single 16 GB GPU while OCR runs on a second.",
+      "Persisted normalized records in PostgreSQL and sealed generated PDF/DOCX outputs with HMAC signatures for auditable integrity.",
     ],
     results: [
-      "Delivered v2.0 air-gapped OCR + local-LLM architecture aligned with Erode District Collectorate requirements.",
-      "Established deterministic extraction and review-first drafting without external cloud API exposure.",
+      "Delivered v2.0 air-gapped OCR + local-LLM architecture targeting 100 users, 25 departments, and 200–300 proceedings/day.",
+      "Established deterministic extraction, burst-safe async queueing, and HMAC-sealed tamper-evident documents without cloud exposure.",
     ],
     limitations: [
       "Source code and live system endpoints remain private under institutional confidentiality.",
@@ -282,21 +283,21 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Clear error handling for noisy scans and varied document templates.",
     ],
     solution:
-      "Built a Document AI extraction workflow transforming raw scanned records into structured, queryable datasets.",
+      "Built a Document AI extraction pipeline with schema validation and error handling, exporting validated records to a queryable store for downstream analytics.",
     architecture: [
       {
         layer: "Document Ingestion & OCR",
-        detail: "Scanned image preprocessing and OCR extraction.",
+        detail: "Scanned image preprocessing, OCR extraction, schema validation, and error handling.",
       },
       {
         layer: "Structuring & Export",
-        detail: "Field normalization for downstream government analytics.",
+        detail: "Validated record export to a queryable store for downstream government analytics.",
       },
     ],
     techStack: ["OCR", "Document AI", "Python", "FastAPI", "SQL"],
     implementation: [
-      "Designed OCR extraction and structured parsing stages tailored to government record formats.",
-      "Prepared structured export schemas for downstream reporting and analytics.",
+      "Designed an OCR + Document AI pipeline with schema validation and error handling tailored to scanned government records.",
+      "Reduced manual data-entry effort by exporting validated records into a queryable store for downstream analytics.",
     ],
     results: [
       "Delivered structured extraction workflow converting scanned records into analytics-ready data.",
@@ -380,40 +381,40 @@ export const PROJECTS: ProjectCaseStudy[] = [
     classification: "GenAI SaaS / Ongoing",
     featured: false,
     maturity: "provisional",
-    timeframe: "Ongoing Build",
+    timeframe: "2026 — Present",
     role: "AI & Full-Stack Product Engineer",
     coverImage: "/images/projects/xenoarc-color.jpg",
     coverAlt: "Cantilevered brutalist concrete and glass hillside residence visualization",
-    metrics: ["ComfyUI + SDXL", "Cloud GPU Orchestration", "Ongoing SaaS"],
+    metrics: ["ComfyUI + SDXL", "Cloud GPU Orchestration", "2026 – Present"],
     summary:
-      "Developing an AI architectural visualization SaaS powered by custom ComfyUI and SDXL diffusion workflows, complete with auth, Cloud GPU job orchestration, FastAPI backend, Next.js frontend, and Firebase.",
+      "Owned the end-to-end build of an AI architectural visualization SaaS — from Next.js UI and Firebase authentication to cloud GPU job orchestration, parameterized ComfyUI/SDXL workflows, and usage billing.",
     problemStatement:
       "Architectural 3D visualization traditionally requires lengthy render cycles and complex workstation setups; product teams need controlled, photorealistic generative rendering with reliable job orchestration.",
     requirements: [
-      "Photorealistic architectural rendering with controllable diffusion workflows.",
-      "Asynchronous Cloud GPU job orchestration and status tracking.",
+      "Photorealistic architectural rendering with reusable, API-callable diffusion templates.",
+      "Asynchronous Cloud GPU job orchestration, queuing, and scheduling.",
       "User authentication, workspace state, and usage billing integration.",
     ],
     solution:
-      "Engineering custom ComfyUI + SDXL pipelines connected to a FastAPI orchestration layer, Next.js frontend, Firebase services, and Cloud GPU workers.",
+      "Packaged reusable ComfyUI + SDXL node graphs into parameterized, API-callable templates orchestrated on cloud GPUs via a FastAPI job service, paired with a Next.js frontend and Firebase auth/state.",
     architecture: [
       {
         layer: "Diffusion Engine",
-        detail: "Custom ComfyUI & SDXL workflows tuned for fast 3D architectural visualization.",
+        detail: "Parameterized, API-callable ComfyUI & SDXL node graphs for 3D architectural visualization.",
       },
       {
         layer: "Job Orchestration & API",
-        detail: "FastAPI backend managing Cloud GPU dispatch, auth, and billing hooks.",
+        detail: "FastAPI job service queuing and scheduling Cloud GPU requests with usage billing.",
       },
       {
         layer: "Web Application",
-        detail: "Next.js + Firebase client interface for render submissions and previews.",
+        detail: "Next.js + Firebase client interface for auth, render submissions, and previews.",
       },
     ],
     techStack: ["ComfyUI", "SDXL", "FastAPI", "Next.js", "Firebase", "Cloud GPU"],
     implementation: [
-      "Engineered custom ComfyUI node workflows for generative model control and 3D visualization rendering.",
-      "Currently developing full SaaS orchestration covering auth, GPU job scheduling, and billing (ongoing).",
+      "Packaged reusable ComfyUI node graphs into parameterized, API-callable templates for 3D visualization inputs and generative control.",
+      "Orchestrated SDXL/ComfyUI diffusion pipelines on cloud GPUs through a FastAPI job service with queuing, scheduling, Firebase auth, and usage billing.",
     ],
     results: [
       "Active ongoing build: custom ComfyUI/SDXL workflows and SaaS architecture under development.",
